@@ -8,6 +8,7 @@
 4. Install the [Live Server plugin](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)
     * For Atom, install the [atom-live-server package](https://atom.io/packages/atom-live-server) 
     * Or, if Python installed, run `python -m SimpleHTTPServer 8000` on the code folder.
+    * Or, if you use `npm`, I recommend the [`http-server'](https://www.npmjs.com/package/http-server) package.
 
 5. Click "Go Live" from the VSCode status bar:
 ![Go Live!](https://github.com/ritwickdey/vscode-live-server/raw/master/images/Screenshot/vscode-live-server-statusbar-3.jpg)
