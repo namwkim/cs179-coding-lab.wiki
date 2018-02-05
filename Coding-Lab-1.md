@@ -250,3 +250,26 @@ Let's do the same for the comment input. In the event callback,
 5. **TODO 10** : `addComment` is currently empty. Fill in the function similar to `increaseLike`.
 
 After all done, you can now like a post or comment on it as below.
+
+![](https://github.com/namwkim/cs179-coding-lab/wiki/img/last_page.png)
+
+### Epilogue
+
+Here is the last code snippet:
+```js
+function initialize() {
+
+    let initState = localStorage.getItem('posts');
+
+    if (initState != null) {
+        // JSON: 
+        posts = JSON.parse(initState); 
+    }
+    render(posts);
+}
+
+initialize();// call init
+```
+It all started from this. It tries to load initial data from `localStorage`. If no pre-saved data in `localStorage`, it uses the data we defined at the top. Otherwise, the web page is initialized from the `localStorage`. To test this, interact with the web page and reload the page to see all your interactions are saved and loaded correctly.
+
+If this activity was too easy for you, try adding more interactions or features to the web page. For example, deleting comments or adding new posts interactively. 
