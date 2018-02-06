@@ -18,7 +18,7 @@
 ![](https://github.com/namwkim/cs179-coding-lab/wiki/img/initial_page.png)
 
 # Sneak Peak
-The base code currently displays a static web page. The goal of this lab is to make it (slightly) interactive so that you can like or comment on a post: [Try it here](https://namwkim.github.io/cs179-coding-lab/)
+The base code currently displays a static web page. The goal of this lab is to make it (slightly) interactive so that you can like (double-click an image) or comment on a post: [Try it here](https://namwkim.github.io/cs179-coding-lab/)
 
 [![](https://github.com/namwkim/cs179-coding-lab/wiki/img/last_page.png)](https://namwkim.github.io/cs179-coding-lab/)
 
