@@ -270,7 +270,7 @@ And, similar to the image dblclick callback, retrieve the corresponding post's i
 `addComment` is currently empty. Fill in the function similar to `increaseLike`.
 
 
-## Epilogue
+# Epilogue
 
 All done? 👍 💯 🥇 
 
