@@ -6,6 +6,7 @@
 3. Open the code folder using VSCode
 
 4. Install the [Live Server plugin](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)
+    * To load files and images through the browser ([Cross-Origin Resource Sharing](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)).
     * For Atom, install the [atom-live-server package](https://atom.io/packages/atom-live-server) 
     * Or, if Python installed, run `python -m SimpleHTTPServer 8000` on the code folder.
     * Or, if you use `npm`, I recommend the [`http-server'](https://www.npmjs.com/package/http-server) package.
@@ -17,7 +18,7 @@
 ![](https://github.com/namwkim/cs179-coding-lab/wiki/img/initial_page.png)
 
 # Sneak Peak
-After this lab, you should be able to like or comment on a post: [Try it here](https://namwkim.github.io/cs179-coding-lab/)
+The base code currently displays a static web page. The goal of this lab is to make it (slightly) interactive so that you can like or comment on a post: [Try it here](https://namwkim.github.io/cs179-coding-lab/)
 
 [![](https://github.com/namwkim/cs179-coding-lab/wiki/img/last_page.png)](https://namwkim.github.io/cs179-coding-lab/)
 
@@ -34,18 +35,18 @@ The base code has the following structure:
   - utils.js
 index.html
 ```
-In this lab, you will only look at **`index.html`** and **`main.js`**. 
+In this lab, we are only interested in **`index.html`** and **`main.js`**. 
 
 ## `index.html`
 In the HTML file, `main.js` file is included as a module (`type="module"`) as below:
 ```html
 <script src="js/main.js" type="module"></script>
 ```
-It means you can use the new `import` & `export` syntax in ES6 in the `main.js` file. This file serves as an entry point to other javascript files.
+It means you can use the new `import` & `export` syntax in ES6 in the `main.js` file. This file basically serves as an entry point to other javascript files.
 
-In addition, `main.js` will be loaded after all HTML elements are loaded. As a result, you no longer have to use [`window.onload`](https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers/onload) in order to wait until the document is fully loaded. 
+In addition, `main.js` is run after all HTML elements are loaded. As a result, you no longer have to use [`window.onload`](https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers/onload) to wait until the document is fully loaded. 
 
-The `index.html` file also includes CSS files. For modularity, CSS files are separated into three different files. `nav.css` contains a stylesheet for the navigation bar at the top, `post.css` contains a stylesheet relevant to the post in the middle of the page, and `main.css` file contains all other styles.
+The `index.html` file also includes CSS files. For modularity, CSS files are separated into three different files. `nav.css` contains a stylesheet for the navigation bar at the top, `post.css` contains a stylesheet relevant to the post in the middle of the page, and `main.css` file contains all other styles. While not discussed in this activity, [CSS Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/) is extensively used to create the page layout.
 ``` html
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/nav.css">
@@ -63,12 +64,11 @@ The only part relevant to this activity is the following code, which is currentl
 ```
 
 ## `main.js`
-This javascript file contains all the code you need for this activity. The current code generates a static web page; that is, no interactions are supported. You need to fill in missing codes to make the web page (slightly) interactive such as liking a post or making comments. To be specific, I left comments where you need to work. Please look for `TODO #` in the file.
+This javascript file contains all the code you need for this activity. The current code generates a static web page; that is, no interactions are supported. You need to fill in missing codes to make the web page interactive. To guide you, I left comments where you need to code. Please look for `TODO #` in the file.
 
+Let's briefly go over the code to get you started .
 
-Let's briefly go over the code to get you started.
-
-See the top line in the file. You can easily import functions in another file `utils.js` thanks to ES6. Without it, you need to include each script in the HTML file. If your app has a lot of scripts, you know what happens. For more info about the import syntax, see [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import).
+See the top line in the file. You can easily import functions from another file `utils.js`, thanks to ES6. Without it, you need to include each script in the HTML file. If your app depends on many scripts, you know what happens. For more info about the import syntax, see [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import).
 
 ```js
 // import some utility functions
@@ -107,7 +107,7 @@ let posts = [
 
 It is an [array](https://www.w3schools.com/js/js_arrays.asp) containing a list of posts, while each post in the array is an [object](https://www.w3schools.com/js/js_objects.asp) which has a dictionary structure with keys and properties. You also see an array of comments in each post. Technically, Array is also a subset of Object. 
 
-### TODO 1
+## TODO 1
 To familiarize yourself with JSON (JavaScript Object Notation), let's try adding a new post to the data. 
 
 Hints:
@@ -118,15 +118,15 @@ Hints:
 * You can add a new post by directly editing the data above or using a syntax like `posts[id] = {...}`.
 
 
-### TODO 2
+## TODO 2
 Similarly, add a new comment for the new post.
 
-### TODO 3
+## TODO 3
 Print the data using [`console.log`](https://developer.mozilla.org/en-US/docs/Web/API/Console/log). You can see the printed data using the Web Console. To open the Web Console using Chrome, 1) right-click on a web page, 2) click 'inspect' in the context menu, and 3) click 'Console' tab at the top tool bar as below:
 
 ![](https://github.com/namwkim/cs179-coding-lab/wiki/img/console.png)
 
-### TODO 4-6
+## TODO 4-6
 In order to dynamically render posts and comments as HTMLs, here are two functions that generate HTML texts for posts and comments using a [template string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) (ES6).
 
 ```js 
@@ -172,20 +172,26 @@ function renderPost(post) {
 
 Take a careful look the code, especially the `renderPost` function, and think about how a post and its comments will be rendered on the web page. 
 
-1. **TODO 4** : Explain in your words how comments will be rendered based on this code `comments.map(c=>renderComment(c)).join('')`.
-     - Hint: refer to [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) and [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) functions in Array.
+### TODO 4
+Explain in your words how comments will be rendered based on this code `comments.map(c=>renderComment(c)).join('')`.
 
-2. **TODO 5** : Also, briefly explain what happens when `post.likes` is greater than zero
-     - Hint: [multiple classes](https://css-tricks.com/multiple-class-id-selectors/)
+- Hint: refer to [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) and [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) functions in Array.
+
+### TODO 5 
+Also, briefly explain what happens when `post.likes` is greater than zero
+
+- Hint: [multiple classes](https://css-tricks.com/multiple-class-id-selectors/)
 
 
 Lastly, what is generated from the `renderPost` is a pure string, not a DOM element. How can we handle user interactions? We can add event listeners only to the DOM instance, not the string. Thus, we will add event listeners later on not in this function. 
 
 When user actions happen on a specific post, we should be able to know which post it is. Fortunately, [data-attribute](https://www.w3schools.com/tags/att_global_data.asp) in HTML allows us to embed custom data into HTML and retrieve it later using Javascript.
 
-3. **TODO 6** : Let's add a data-attribute called `data-post-id` in the root div (i.e., class="post") and set the value as the id of each post.
+### TODO 6
 
-### TODO 7 - 10
+Let's add a data-attribute called `data-post-id` in the root div (i.e., class="post") and set the value as the id of each post.
+
+## TODO 7 - 10
 Here is our root render function. This will retrieve the posts element in the HTML file using [`querySelector`](https://www.w3schools.com/jsref/met_document_queryselector.asp), and set its [`innerHTML`](https://www.w3schools.com/jsref/prop_html_innerhtml.asp) as the string generated by `renderPost` and `renderComment`. The `innerHTML` completely replace the contents of the element using the given string. Unlike [`querySelectorAll`](https://www.w3schools.com/jsref/met_document_queryselectorall.asp), `querySelector` returns only the first element matching the selector.
 
 ```js
@@ -214,7 +220,9 @@ function render(posts) {
 ```
 As previously mentioned, we did not yet set event listeners. Once `innerHTML` is set, DOM elements for posts and comments  are instantiated. The rest of the `render` function finds necessary elements and add event listeners to them.
 
-1. **TODO 7** : Explain what is selected by the following code
+### TODO 7
+
+Explain what is selected by the following code
 ```js
 let imageElms = document.querySelectorAll('.post .content .image');
 ```
@@ -224,7 +232,8 @@ Here we are adding two interactions. First, adding a listener for double-click o
 When the double-click happens, the callback function traverses the DOM tree to retrieve the `data-post-id`. That is because we need to know which post to update. To traverse up the DOM tree, you can use [`node.parentNode`](https://developer.mozilla.org/en-US/docs/Web/API/Node/parentNode), to traverse down the DOM tree, you can use [`node.childNodes`](https://developer.mozilla.org/en-US/docs/Web/API/Node/childNodes).
 
 
-2. **TODO 8** : Print 'this' keyword to the Web Console and explain what's contained in 'this' in the callback. You can test this by double-clicking the image on the web browser
+### TODO 8
+Print 'this' keyword to the Web Console and explain what's contained in 'this' in the callback. You can test this by double-clicking the image on the web browser
 
 Once the post's id is found, the `increaseLike` is called, which is defined as below:
 
@@ -249,14 +258,21 @@ The last line calls the render function again to re-render the web page with the
 
 Let's do the same for the comment input. In the event callback, 
 
-3. **TODO 9** : Print 'this.value' to the Web Console in the `change` callback. You can test this by writing a comment and pressing 'enter' in the comment section.
+### TODO 9
+Print 'this.value' to the Web Console in the `change` callback. You can test this by writing a comment and pressing 'enter' in the comment section.
 
-4. **TODO 10** : And, similar to the image dblclick callback, retrieve the corresponding post's id and pass it to `addComment` function.
+### TODO 10
 
-5. **TODO 11** : `addComment` is currently empty. Fill in the function similar to `increaseLike`.
+And, similar to the image dblclick callback, retrieve the corresponding post's id and pass it to `addComment` function.
+
+###  TODO 11
+
+`addComment` is currently empty. Fill in the function similar to `increaseLike`.
 
 
 ## Epilogue
+
+All done? 👍 💯 🥇 
 
 Here is the last code snippet:
 ```js
@@ -273,6 +289,6 @@ function initialize() {
 
 initialize();// call init
 ```
-It all started from this. It tries to load initial data from `localStorage`. If no pre-saved data in `localStorage`, it uses the data we defined at the top. Otherwise, the web page is initialized from the `localStorage`. To test this, interact with the web page and reload the page to see all your interactions are saved and loaded correctly.
+It all started from this. It tries to load initial data from `localStorage`. If no pre-saved data available in `localStorage`, it uses the data we defined at the top. To test this, interact with the web page and reload the page to see all your interactions are saved and loaded correctly.
 
-If this activity was too easy for you, try adding more interactions or features to the web page. For example, deleting comments or adding new posts interactively. 
+If you have time left, try adding more interactions or features to the web page. For example, deleting comments or adding new posts interactively. 
