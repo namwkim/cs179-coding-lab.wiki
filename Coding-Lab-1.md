@@ -17,9 +17,7 @@
 ![](https://github.com/namwkim/cs179-coding-lab/wiki/img/initial_page.png)
 
 # Sneak Peak
-After this lab, you should be able to like or comment on a post: 
-
-[Try it here](https://namwkim.github.io/cs179-coding-lab/)
+After this lab, you should be able to like or comment on a post: [Try it here](https://namwkim.github.io/cs179-coding-lab/)
 
 [![](https://github.com/namwkim/cs179-coding-lab/wiki/img/last_page.png)](https://namwkim.github.io/cs179-coding-lab/)
 
