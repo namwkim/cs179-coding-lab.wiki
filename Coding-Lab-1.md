@@ -293,4 +293,4 @@ It all started from this. It tries to load initial data from `localStorage`. If 
 
 If you have time left, try adding more interactions or features to the web page. For example, deleting comments or adding new posts interactively. 
 
-😄 
+🎉
