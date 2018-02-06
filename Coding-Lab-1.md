@@ -1,7 +1,7 @@
-# Setup
+# Prologue (Setup)
 1. Download [VSCode](https://code.visualstudio.com/)
 
-2. Download the [template code](https://github.com/namwkim/cs179-coding-lab/archive/master.zip)
+2. Download the [base code](https://github.com/namwkim/cs179-coding-lab/archive/master.zip)
 
 3. Open the code folder using VSCode
 
@@ -16,8 +16,15 @@
 6. You will see the following page in your browser:
 ![](https://github.com/namwkim/cs179-coding-lab/wiki/img/initial_page.png)
 
-# Template Code
-The template code has the following structure:
+# Sneak Peak
+After this lab, you should be able to like or comment on a post: 
+
+[Try it here](https://namwkim.github.io/cs179-coding-lab/)
+
+[![](https://github.com/namwkim/cs179-coding-lab/wiki/img/last_page.png)](https://namwkim.github.io/cs179-coding-lab/)
+
+# Base Code
+The base code has the following structure:
 ```
 /img
 /css
@@ -250,9 +257,6 @@ Let's do the same for the comment input. In the event callback,
 
 5. **TODO 11** : `addComment` is currently empty. Fill in the function similar to `increaseLike`.
 
-After all done, you can now like a post or comment on it as below.
-
-![](https://github.com/namwkim/cs179-coding-lab/wiki/img/last_page.png)
 
 ## Epilogue
 
