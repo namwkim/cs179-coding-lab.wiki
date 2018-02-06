@@ -272,7 +272,7 @@ And, similar to the image dblclick callback, retrieve the corresponding post's i
 
 # Epilogue
 
-All done? 👍 💯 🥇 
+All done? 👍 💯 🥇 🎉
 
 Here is the last code snippet:
 ```js
@@ -293,4 +293,3 @@ It all started from this. It tries to load initial data from `localStorage`. If 
 
 If you have time left, try adding more interactions or features to the web page. For example, deleting comments or adding new posts interactively. 
 
-🎉
