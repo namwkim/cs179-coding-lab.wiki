@@ -115,7 +115,7 @@ Hints:
 * To generate a unique id, use the `uniqueId` imported from `utils.js`. 
 * For example, `uniqueId('post_')` will generate a unique id with the prefix 'post_'. 
 * To fill in the `datatime` property, you can use `new Date().toISOString()` which formats the current date to `YYYY-MM-DDTHH:mm:ss.sssZ`.
-* You can add a new post by directly editing the data above or using a syntax like `posts[id] = {...}`.
+* You can add a new post by directly editing the data above or using a syntax like `posts.push({...})`.
 
 
 ## TODO 2
